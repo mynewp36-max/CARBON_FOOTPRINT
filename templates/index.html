@@ -1,0 +1,239 @@
+{% extends "layout.html" %}
+
+{% block title %}CarbonLog | Precision Carbon Intelligence Platform{% endblock %}
+
+{% block content %}
+<!-- Premium Hero Section -->
+<section class="hero reveal active">
+    <div class="hero-glow"></div>
+    <p class="hero-tagline">Intelligence for a Greener Future</p>
+    <h1 class="display-1">Carbon Intelligence Platform</h1>
+    <p class="body-lg container" style="max-width: 800px; margin-bottom: var(--space-8);">
+        Pioneering precision environmental analytics. Track, analyze, and optimize your 
+        carbon footprint with enterprise-grade accuracy and AI-driven insights.
+    </p>
+    <div class="flex-center" style="gap: var(--space-4);">
+        <a href="#calculator-section" class="btn btn-lg btn-ai glow-on-hover">
+            <i data-lucide="calculator"></i>
+            <span>Start Calculating</span>
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-lg btn-secondary">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Open Dashboard</span>
+        </a>
+    </div>
+</section>
+
+<!-- Calculator Section -->
+<section id="calculator-section" style="padding: var(--space-12) 0; scroll-margin-top: 80px;">
+    <div class="grid-12">
+        <!-- Interactive Form -->
+        <div class="col-span-8">
+            <section class="panel">
+                <div class="panel-header">
+                    <div class="flex-center" style="gap: var(--space-3);">
+                        <i data-lucide="edit-3" class="brand-icon"></i>
+                        <h3 style="margin-bottom: 0;">Emissions Input Ledger</h3>
+                    </div>
+                    <span class="caption">GHG Protocol Compliant</span>
+                </div>
+                <div class="panel-body">
+                    <form id="calculate-form" class="reveal active">
+                        <!-- Profile and Period -->
+                        <div class="grid-12" style="margin-bottom: var(--space-6);">
+                            <div class="col-span-6 form-group">
+                                <label for="user_id" class="label">User Identifier</label>
+                                <div class="input-group">
+                                    <i data-lucide="fingerprint" class="input-icon"></i>
+                                    <input type="text" id="user_id" name="user_id" class="input input-with-icon" placeholder="e.g. enterprise_user_01" required>
+                                </div>
+                            </div>
+                            <div class="col-span-6 form-group">
+                                <label for="month_label" class="label">Reporting Period</label>
+                                <div class="input-group">
+                                    <i data-lucide="calendar" class="input-icon"></i>
+                                    <input type="text" id="month_label" name="month_label" class="input input-with-icon" placeholder="e.g. 2026-06" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logistics and Travel -->
+                        <div style="margin-bottom: var(--space-8);">
+                            <h4 class="caption" style="margin-bottom: var(--space-4); border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-2); color: var(--accent-blue);">Logistics & Transportation</h4>
+                            <div class="grid-12">
+                                <div class="col-span-6 form-group">
+                                    <label for="distance_km" class="label">Monthly Distance Traveled (km)</label>
+                                    <input type="number" id="distance_km" name="distance_km" class="input" step="0.1" placeholder="0.00" min="0" required>
+                                </div>
+                                <div class="col-span-6 form-group">
+                                    <label for="transport_mode" class="label">Primary Mode of Transport</label>
+                                    <select id="transport_mode" name="transport_mode" class="select" required>
+                                        <option value="" disabled selected>Select transport mode...</option>
+                                        {% for choice in transport_choices|default([]) %}
+                                        <option value="{{ choice }}">{{ choice|title }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Utility and Energy -->
+                        <div style="margin-bottom: var(--space-8);">
+                            <h4 class="caption" style="margin-bottom: var(--space-4); border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-2); color: var(--accent-primary);">Utility & Grid Consumption</h4>
+                            <div class="grid-12">
+                                <div class="col-span-6 form-group">
+                                    <label for="electricity_kwh" class="label">Monthly Electricity (kWh)</label>
+                                    <input type="number" id="electricity_kwh" name="electricity_kwh" class="input" step="0.1" placeholder="0.00" min="0" required>
+                                </div>
+                                <div class="col-span-6 form-group">
+                                    <label for="efficiency_tier" class="label">Appliance Efficiency Tier</label>
+                                    <select id="efficiency_tier" name="efficiency_tier" class="select" required>
+                                        <option value="" disabled selected>Select efficiency tier...</option>
+                                        {% for choice in energy_choices|default([]) %}
+                                        <option value="{{ choice }}">{{ choice|title }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dietary Habits -->
+                        <div style="margin-bottom: var(--space-10);">
+                            <h4 class="caption" style="margin-bottom: var(--space-4); border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-2); color: var(--accent-purple);">Dietary & Lifecycle Impact</h4>
+                            <div class="grid-12">
+                                <div class="col-span-6 form-group">
+                                    <label for="diet_days" class="label">Diet-Tracking Days in Month</label>
+                                    <input type="number" id="diet_days" name="diet_days" class="input" placeholder="30" min="1" max="31" required>
+                                </div>
+                                <div class="col-span-6 form-group">
+                                    <label for="diet_type" class="label">Primary Diet Profile</label>
+                                    <select id="diet_type" name="diet_type" class="select" required>
+                                        <option value="" disabled selected>Select diet profile...</option>
+                                        {% for choice in diet_choices|default([]) %}
+                                        <option value="{{ choice }}">{{ choice|title }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-between">
+                            <button type="reset" class="btn btn-outline">
+                                <i data-lucide="refresh-ccw"></i>
+                                <span>Reset Fields</span>
+                            </button>
+                            <button type="submit" id="submit-btn" class="btn btn-primary btn-lg">
+                                <i data-lucide="cpu"></i>
+                                <span>Calculate Carbon Footprint</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Loading State Overlay -->
+                    <div id="results-loading" class="hidden" style="padding: var(--space-16) 0; text-align: center;">
+                        <div class="spinner" style="margin: 0 auto var(--space-4) auto; border: 4px solid var(--border-light); border-top-color: var(--accent-primary); border-radius: 50%; width: 48px; height: 48px; animation: spin 1s linear infinite;"></div>
+                        <h4 class="h3">Analyzing Environmental Data...</h4>
+                        <p class="body-md">Running calculations against Scope 1, 2, and 3 emission factors.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Information Side Panel -->
+        <div class="col-span-4">
+            <div class="card-glass" style="position: sticky; top: 92px; margin-bottom: var(--space-6);">
+                <div class="flex-center" style="gap: var(--space-2); margin-bottom: var(--space-4); justify-content: flex-start;">
+                    <i data-lucide="sparkles" class="brand-icon" style="color: var(--accent-purple);"></i>
+                    <h3 style="margin: 0;">AI Calculation Specs</h3>
+                </div>
+                <p class="body-sm" style="margin-bottom: var(--space-4);">
+                    Our analytics pipeline utilizes the latest GHG corporate protocols to synthesize high-confidence reports.
+                </p>
+                <div style="border-top: 1px solid var(--border-light); padding-top: var(--space-4);">
+                    <ul class="footer-list" style="gap: var(--space-3); display: flex; flex-direction: column;">
+                        <li class="flex-between">
+                            <span class="body-sm">Transport Coeff</span>
+                            <span class="badge badge-info">EPA 2026</span>
+                        </li>
+                        <li class="flex-between">
+                            <span class="body-sm">Grid Coeff</span>
+                            <span class="badge badge-info">IEA 2026</span>
+                        </li>
+                        <li class="flex-between">
+                            <span class="body-sm">Dietary Factors</span>
+                            <span class="badge badge-info">FAO Sourced</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--bg-secondary);">
+                <h4 class="caption" style="margin-bottom: var(--space-4);">Validation Rules</h4>
+                <p class="body-sm" style="margin-bottom: var(--space-2);">
+                    <strong>User ID:</strong> Alphanumeric characters, dashes, and underscores only (max 32 chars).
+                </p>
+                <p class="body-sm">
+                    <strong>Month Label:</strong> Descriptive period tags like "2026-06" or "June 2026".
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid -->
+<section style="padding: var(--space-12) 0; border-top: 1px solid var(--border-light);">
+    <div class="grid-12">
+        <div class="col-span-4 feature-card card-hover">
+            <div class="feature-icon-wrapper" style="background: var(--accent-primary-dim);"><i data-lucide="car" style="color: var(--accent-primary);"></i></div>
+            <h3>Transport Tracking</h3>
+            <p class="body-sm">Advanced logistics modeling for multi-modal travel and fleet emissions with real-time distance calculation.</p>
+        </div>
+        <div class="col-span-4 feature-card card-hover">
+            <div class="feature-icon-wrapper" style="background: rgba(59, 130, 246, 0.15);"><i data-lucide="zap" style="color: var(--accent-blue);"></i></div>
+            <h3>Energy Analytics</h3>
+            <p class="body-sm">Granular mapping of electricity consumption against efficiency tiers and renewable energy coefficients.</p>
+        </div>
+        <div class="col-span-4 feature-card card-hover">
+            <div class="feature-icon-wrapper" style="background: rgba(139, 92, 246, 0.15);"><i data-lucide="utensils" style="color: var(--accent-purple);"></i></div>
+            <h3>Diet Impact</h3>
+            <p class="body-sm">Quantify the environmental cost of dietary choices using international benchmarks for agricultural emissions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Strategic Workflow Timeline -->
+<section style="padding: var(--space-12) 0; background: var(--bg-secondary); border-radius: var(--radius-xl); margin-bottom: var(--space-12);">
+    <div class="container" style="max-width: 900px;">
+        <h2 class="display-2" style="text-align: center; margin-bottom: var(--space-10);">Strategic Workflow</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-marker"></div>
+                <h3>Step 1: Enter Monthly Data</h3>
+                <p class="body-md">Input your transportation distance, energy bills, and dietary habits into our intuitive interface.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-marker"></div>
+                <h3>Step 2: Calculate Footprint</h3>
+                <p class="body-md">Our high-performance engine processes your data using the latest environmental research models.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-marker"></div>
+                <h3>Step 3: Analyze Results</h3>
+                <p class="body-md">Visualize your impact through interactive dashboards and compare results against global references.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-marker"></div>
+                <h3>Step 4: Reduce Emissions</h3>
+                <p class="body-md">Implement AI-generated recommendations to systematically lower your carbon footprint.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Simple Spin Keyframe -->
+<style>
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,90 @@
+[
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-08",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 60.0,
+    "total": 110.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 90.0,
+    "total": 140.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 22.5,
+    "total": 72.5
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 45.0,
+    "total": 95.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 45.0,
+    "total": 95.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 45.0,
+    "total": 95.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 45.0,
+    "total": 95.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 45.0,
+    "total": 95.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 45.0,
+    "total": 95.0
+  },
+  {
+    "user_id": "jyot7081",
+    "month_label": "2026-09",
+    "transport": 42.0,
+    "energy": 8.0,
+    "diet": 45.0,
+    "total": 95.0
+  },
+  {
+    "user_id": "prod_user_audit",
+    "month_label": "June 2026",
+    "transport": 73.61,
+    "energy": 252.0,
+    "diet": 45.0,
+    "total": 370.61
+  }
+]

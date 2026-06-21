@@ -1,0 +1,275 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard | CarbonLog Intelligence{% endblock %}
+
+{% block content %}
+<div class="view-wrapper">
+    <!-- Active Dashboard State (Always Visible) -->
+    <header class="flex-between" style="margin-bottom: var(--space-8);">
+        <div>
+            <h1 class="display-2" style="margin-bottom: var(--space-2);">Carbon Intelligence Dashboard</h1>
+            <p class="body-lg">Real-time sustainability analytics and environmental impact mapping.</p>
+        </div>
+        <div class="badge badge-info" style="font-size: 0.875rem; padding: var(--space-2) var(--space-4);">
+            Period: {{ month_label|default('Current Period') }}
+        </div>
+    </header>
+
+    <!-- Metrics Grid -->
+    <section class="stat-grid">
+        <!-- Monthly Carbon Impact Card -->
+        <div class="stat-card glass card-hover">
+            <span class="stat-label">Monthly Carbon Impact</span>
+            <span class="stat-value">{{ kpis.monthly_carbon|default('0.0') }} <small class="body-sm">kg CO₂e</small></span>
+            <div class="stat-trend {% if kpis.monthly_trend == 'Down' %}trend-up{% elif kpis.monthly_trend == 'Up' %}trend-down{% else %}{% endif %}" style="display: flex; align-items: center; gap: var(--space-1); font-weight: 600; font-size: 0.8125rem;">
+                {% if kpis.monthly_trend == 'Down' %}
+                <i data-lucide="arrow-down-right" style="width: 14px; height: 14px;"></i>
+                {% elif kpis.monthly_trend == 'Up' %}
+                <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                {% else %}
+                <i data-lucide="minus" style="width: 14px; height: 14px; color: var(--text-muted);"></i>
+                {% endif %}
+                <span>{{ kpis.monthly_change|default('0.0%') }} vs last period</span>
+            </div>
+            <!-- Progress Bar -->
+            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: var(--radius-pill); margin-top: var(--space-3); overflow: hidden;">
+                <div style="width: {{ kpis.monthly_progress|default(100) }}%; height: 100%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-blue)); border-radius: var(--radius-pill);"></div>
+            </div>
+        </div>
+
+        <!-- Transportation Scope Card -->
+        <div class="stat-card glass card-hover">
+            <span class="stat-label">Transportation Scope</span>
+            <span class="stat-value">{{ kpis.transport|default('0.0') }} <small class="body-sm">kg</small></span>
+            <div class="flex-between" style="width: 100%; font-size: 0.8125rem; font-weight: 600;">
+                <span style="color: var(--text-muted);">{{ kpis.transport_pct|default('0.0') }}% share</span>
+                <span class="{% if kpis.transport_trend == 'Down' %}trend-up{% elif kpis.transport_trend == 'Up' %}trend-down{% else %}{% endif %}" style="display: flex; align-items: center; gap: 2px;">
+                    {% if kpis.transport_trend == 'Down' %}
+                    <i data-lucide="arrow-down-right" style="width: 12px; height: 12px;"></i> {{ kpis.transport_change }}
+                    {% elif kpis.transport_trend == 'Up' %}
+                    <i data-lucide="arrow-up-right" style="width: 12px; height: 12px;"></i> {{ kpis.transport_change }}
+                    {% else %}
+                    <i data-lucide="minus" style="width: 12px; height: 12px; color: var(--text-muted);"></i> Stable
+                    {% endif %}
+                </span>
+            </div>
+            <!-- Progress Bar -->
+            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: var(--radius-pill); margin-top: var(--space-3); overflow: hidden;">
+                <div style="width: {{ kpis.transport_progress|default(100) }}%; height: 100%; background: var(--accent-primary); border-radius: var(--radius-pill);"></div>
+            </div>
+        </div>
+
+        <!-- Energy consumption Scope Card -->
+        <div class="stat-card glass card-hover">
+            <span class="stat-label">Energy consumption Scope</span>
+            <span class="stat-value">{{ kpis.energy|default('0.0') }} <small class="body-sm">kg</small></span>
+            <div class="flex-between" style="width: 100%; font-size: 0.8125rem; font-weight: 600;">
+                <span style="color: var(--text-muted);">{{ kpis.energy_pct|default('0.0') }}% share</span>
+                <span class="{% if kpis.energy_trend == 'Down' %}trend-up{% elif kpis.energy_trend == 'Up' %}trend-down{% else %}{% endif %}" style="display: flex; align-items: center; gap: 2px;">
+                    {% if kpis.energy_trend == 'Down' %}
+                    <i data-lucide="arrow-down-right" style="width: 12px; height: 12px;"></i> {{ kpis.energy_change }}
+                    {% elif kpis.energy_trend == 'Up' %}
+                    <i data-lucide="arrow-up-right" style="width: 12px; height: 12px;"></i> {{ kpis.energy_change }}
+                    {% else %}
+                    <i data-lucide="minus" style="width: 12px; height: 12px; color: var(--text-muted);"></i> Stable
+                    {% endif %}
+                </span>
+            </div>
+            <!-- Progress Bar -->
+            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: var(--radius-pill); margin-top: var(--space-3); overflow: hidden;">
+                <div style="width: {{ kpis.energy_progress|default(100) }}%; height: 100%; background: var(--accent-blue); border-radius: var(--radius-pill);"></div>
+            </div>
+        </div>
+
+        <!-- Dietary Scope Card -->
+        <div class="stat-card glass card-hover">
+            <span class="stat-label">Dietary Scope</span>
+            <span class="stat-value">{{ kpis.diet|default('0.0') }} <small class="body-sm">kg</small></span>
+            <div class="flex-between" style="width: 100%; font-size: 0.8125rem; font-weight: 600;">
+                <span style="color: var(--text-muted);">{{ kpis.diet_pct|default('0.0') }}% share</span>
+                <span class="{% if kpis.diet_trend == 'Down' %}trend-up{% elif kpis.diet_trend == 'Up' %}trend-down{% else %}{% endif %}" style="display: flex; align-items: center; gap: 2px;">
+                    {% if kpis.diet_trend == 'Down' %}
+                    <i data-lucide="arrow-down-right" style="width: 12px; height: 12px;"></i> {{ kpis.diet_change }}
+                    {% elif kpis.diet_trend == 'Up' %}
+                    <i data-lucide="arrow-up-right" style="width: 12px; height: 12px;"></i> {{ kpis.diet_change }}
+                    {% else %}
+                    <i data-lucide="minus" style="width: 12px; height: 12px; color: var(--text-muted);"></i> Stable
+                    {% endif %}
+                </span>
+            </div>
+            <!-- Progress Bar -->
+            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: var(--radius-pill); margin-top: var(--space-3); overflow: hidden;">
+                <div style="width: {{ kpis.diet_progress|default(100) }}%; height: 100%; background: var(--accent-purple); border-radius: var(--radius-pill);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualizations Layout -->
+    <div class="grid-12" style="margin-bottom: var(--space-8);">
+        <!-- Health Score Ring -->
+        <div class="col-span-4">
+            <section class="panel" style="height: 100%;">
+                <div class="panel-header">
+                    <h4>Emissions Health Score</h4>
+                </div>
+                <div class="panel-body flex-center" style="flex-direction: column; min-height: 250px;">
+                    <div style="position: relative; width: 160px; height: 160px;" class="flex-center">
+                        <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--border-light)" stroke-width="2" />
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-dasharray="{{ ai.health_score|default(100) }}, 100" />
+                        </svg>
+                        <div style="position: absolute; text-align: center;">
+                            <span class="display-2" style="line-height: 1;">{{ ai.health_score|default('100') }}</span>
+                            <div class="caption">Index Rating</div>
+                        </div>
+                    </div>
+                    <div style="width: 100%; margin-top: var(--space-6);">
+                        <div class="flex-between" style="border-top: 1px solid var(--border-light); padding-top: var(--space-4);">
+                            <span>Risk Threshold Classification</span>
+                            <span class="badge {% if ai.risk_level == 'Low' %}badge-success{% elif ai.risk_level == 'Moderate' %}badge-warning{% else %}badge-danger{% endif %}">{{ ai.risk_level|default('Low') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Charts System -->
+        <div class="col-span-8">
+            <div class="grid-12">
+                <div class="col-span-6 panel">
+                    <div class="panel-header">
+                        <h4>Emissions Category Share</h4>
+                    </div>
+                    <div class="panel-body">
+                        <div class="chart-container">
+                            <canvas id="dashboard-breakdown-chart" data-breakdown='{{ breakdown|tojson|safe }}'></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-6 panel">
+                    <div class="panel-header">
+                        <h4>Quarterly Efficiency Trend</h4>
+                    </div>
+                    <div class="panel-body">
+                        <div class="chart-container">
+                            <canvas id="dashboard-trend-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations & Insights -->
+    <div class="grid-12" style="margin-bottom: var(--space-8);">
+        <div class="col-span-6 panel">
+            <div class="panel-header">
+                <div class="flex-center" style="gap: var(--space-2);">
+                    <i data-lucide="sparkles" class="brand-icon" style="color: var(--accent-purple);"></i>
+                    <h4 style="margin: 0;">AI Strategic Intelligence</h4>
+                </div>
+            </div>
+            <div class="panel-body">
+                <p class="body-md" style="margin-bottom: var(--space-4);">
+                    <strong>Primary Driver:</strong> {{ ai.top_insight|default('No carbon emissions recorded yet.') }}
+                </p>
+                <div class="card" style="background: var(--bg-primary); margin-bottom: var(--space-4);">
+                    <div class="flex-between" style="margin-bottom: var(--space-2);">
+                         <span class="body-sm">Highest Emission Source</span>
+                         <span class="badge {% if ai.highest_source == 'None' %}badge-info{% else %}badge-danger{% endif %}">{{ ai.highest_source|default('None') }}</span>
+                    </div>
+                    <div class="flex-between" style="margin-bottom: var(--space-2);">
+                        <span class="body-sm">Estimated Monthly Savings (18%)</span>
+                        <strong style="color: var(--accent-primary);">{{ ai.savings|default('0.0') }} kg CO₂e</strong>
+                    </div>
+                    <div class="flex-between">
+                        <span class="body-sm">Annual Emission Projection</span>
+                        <strong style="color: var(--accent-blue);">{{ ai.annual_projection|default('0.0') }} kg CO₂e</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-6 panel">
+            <div class="panel-header">
+                <h4>Recommended Actions</h4>
+            </div>
+            <div class="panel-body" style="display: flex; flex-direction: column; gap: var(--space-4);">
+                {% for action in recommendations|default([]) %}
+                <div class="flex-between" style="border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-2);">
+                    <div class="flex-center" style="gap: var(--space-3); justify-content: flex-start;">
+                        <div class="avatar-container" style="width: 32px; height: 32px; background: var(--bg-primary);">
+                            <i data-lucide="{{ action.icon|default('check') }}" style="color: var(--accent-primary); width: 16px; height: 16px;"></i>
+                        </div>
+                        <div>
+                            <strong style="font-size: 0.875rem;">{{ action.title|default('') }}</strong>
+                            <p class="body-sm">{{ action.description|default('') }}</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="badge badge-success">{{ action.reduction|default('') }}</span>
+                    </div>
+                </div>
+                {% else %}
+                <p class="body-md" style="text-align: center; color: var(--text-muted);">No recommendations available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- AI What-If Simulator Panel -->
+    <section id="what-if-panel" class="panel hidden" style="margin-bottom: var(--space-8);">
+        <div class="panel-header">
+            <div class="flex-center" style="gap: var(--space-2);">
+                <i data-lucide="activity" class="brand-icon" style="color: var(--accent-blue);"></i>
+                <h4 style="margin: 0;">AI What-If Alternative Scenarios</h4>
+            </div>
+            <span class="caption" style="color: var(--accent-blue);">Simulated Ratios</span>
+        </div>
+        <div class="panel-body">
+            <div class="grid-12" id="what-if-container">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent History Ledger -->
+    <section class="panel">
+        <div class="panel-header">
+            <h4>Recent Emissions Ledger</h4>
+            <a href="{{ url_for('history') }}" class="btn btn-sm btn-secondary">View Full Ledger</a>
+        </div>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Reporting Period</th>
+                        <th>Transport Scope</th>
+                        <th>Energy Scope</th>
+                        <th>Diet Scope</th>
+                        <th>Total Carbon footprint</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in history_records|default([]) %}
+                    <tr>
+                        <td><strong>{{ record.month_label }}</strong></td>
+                        <td>{{ record.transport|round(1)|default('0.0') }} kg</td>
+                        <td>{{ record.energy|round(1)|default('0.0') }} kg</td>
+                        <td>{{ record.diet|round(1)|default('0.0') }} kg</td>
+                        <td style="color: var(--accent-primary); font-weight: 700;">{{ record.total|round(1)|default('0.0') }} kg CO₂e</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                {% if not history_records %}
+                <tfoot>
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: var(--space-4);">No records found in database.</td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}

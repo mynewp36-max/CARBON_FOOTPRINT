@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CarbonLog Intelligence - Enterprise-Grade Carbon Footprint Analytics, Tracking, and Simulations.">
+    <title>{% block title %}CarbonLog Intelligence{% endblock %}</title>
+
+    <!-- Executive Typography: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons & Core Styles -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="enterprise-dark">
+    <!-- Accessibility Skip to Main Content Link -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Premium Sticky Navbar -->
+    <header class="navbar-sticky glass">
+        <div class="container grid-12">
+            <div class="nav-brand col-span-3">
+                <a href="{{ url_for('index') }}" class="logo-link">
+                    <i data-lucide="leaf" class="brand-icon"></i>
+                    <span class="brand-text">CarbonLog</span>
+                    <span class="brand-badge">PRO</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu col-span-6" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li><a href="{{ url_for('index') }}" class="nav-link active-indicator">Calculator</a></li>
+                    <li><a href="{{ url_for('dashboard') }}" class="nav-link active-indicator">Dashboard</a></li>
+                    <li><a href="{{ url_for('history') }}" class="nav-link active-indicator">History</a></li>
+                    <li><a href="{{ url_for('about') }}" class="nav-link active-indicator">About</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-meta col-span-3">
+                <div class="user-profile-pill">
+                    <div class="avatar-container">
+                        <i data-lucide="user" class="avatar-icon"></i>
+                    </div>
+                    <span class="user-identity">{{ session.get('current_user')|default('Guest User') }}</span>
+                </div>
+                <button class="mobile-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main id="main-content" class="view-wrapper">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Enterprise Footer -->
+    <footer class="app-footer glass-top">
+        <div class="container grid-12">
+            <div class="footer-brand col-span-4">
+                <div class="logo-footer">
+                    <i data-lucide="leaf"></i>
+                    <span>CarbonLog Intelligence</span>
+                </div>
+                <p class="footer-motto">Pioneering sustainable carbon analytics through precision insights.</p>
+            </div>
+            <div class="footer-links col-span-4">
+                <h4 class="footer-heading">Platform</h4>
+                <ul class="footer-list">
+                    <li><a href="{{ url_for('index') }}">Footprint Calculator</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Executive Dashboard</a></li>
+                    <li><a href="{{ url_for('history') }}">Emissions Ledger</a></li>
+                    <li><a href="{{ url_for('about') }}">Methodology</a></li>
+                </ul>
+            </div>
+            <div class="footer-legal col-span-4">
+                <h4 class="footer-heading">Compliance</h4>
+                <p class="copyright">&copy; {{ current_year|default('2026') }} CarbonLog Intelligence. All rights reserved.</p>
+                <p class="security-badge">256-bit Encryption Verified</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CDNs & Frontend Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

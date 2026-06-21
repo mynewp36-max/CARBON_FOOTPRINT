@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}500 - System Diagnostic | CarbonLog{% endblock %}
+
+{% block content %}
+<div class="view-wrapper flex-center" style="flex-direction: column; min-height: 60vh; text-align: center;">
+    <div class="avatar-container" style="width: 100px; height: 100px; margin-bottom: var(--space-6); background: var(--status-danger);">
+        <i data-lucide="alert-triangle" class="avatar-icon" style="width: 40px; height: 40px; color: white;"></i>
+    </div>
+    
+    <h1 class="display-2" style="margin-bottom: var(--space-2);">Engine Disruption</h1>
+    <p class="body-lg" style="margin-bottom: var(--space-8);">A critical error occurred while processing environmental data.</p>
+    
+    <div class="card-glass" style="margin-bottom: var(--space-10); border-color: var(--status-danger); max-width: 600px; width: 100%; text-align: left;">
+        <h4 class="caption" style="color: var(--status-danger); margin-bottom: var(--space-2);">Error Traceback Diagnostic</h4>
+        <code class="body-sm" style="color: var(--status-danger); word-break: break-all; font-family: monospace;">
+            {{ error|default('System calculation process was interrupted by an unhandled server-side exception.') }}
+        </code>
+    </div>
+    
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        <i data-lucide="refresh-cw"></i>
+        <span>Retry Calculation</span>
+    </a>
+</div>
+{% endblock %}

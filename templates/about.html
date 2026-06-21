@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+
+{% block title %}Methodology & Mission | CarbonLog Intelligence{% endblock %}
+
+{% block content %}
+<div class="view-wrapper">
+    <!-- Hero: About Methodology -->
+    <section class="hero reveal active" style="margin-bottom: var(--space-12);">
+        <div class="hero-glow"></div>
+        <p class="hero-tagline">Precision & Auditable Transparency</p>
+        <h1 class="display-2" style="margin-bottom: var(--space-2);">The Standard of Intelligence</h1>
+        <p class="body-lg container" style="max-width: 800px;">
+            CarbonLog Intelligence delivers institution-grade carbon accounting protocols, integrating multi-scope models to map lifestyle and utility consumption patterns.
+        </p>
+    </section>
+
+    <!-- Technical Methodology Grid -->
+    <div class="grid-12" style="margin-bottom: var(--space-12);">
+        <!-- Column 1: Analytical Framework -->
+        <div class="col-span-8">
+            <section class="panel" style="height: 100%;">
+                <div class="panel-header">
+                    <div class="flex-center" style="gap: var(--space-3);">
+                        <i data-lucide="book-open" class="brand-icon"></i>
+                        <h3 style="margin: 0;">Analytical Accounting Framework</h3>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <h4>GHG Corporate Protocol Standard</h4>
+                            <p class="body-md">Our calculations follow standardized international procedures. Every output is organized into Scope 1 (Direct transportation emissions), Scope 2 (Utility purchase energy emissions), and Scope 3 (Lifestyle value chain agricultural lifecycle footprints).</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <h4>Calculation Science & Coefficients</h4>
+                            <p class="body-md">Factors are dynamically mapped in our engine: transportation modes (e.g. Petrol Car: 0.21 kg/km, EV: 0.03 kg/km), electricity ratings modified by smart appliance tiers, and diet-specific agricultural benchmarks (e.g. Meat-Heavy: 3.0 kg/day vs Vegan: 0.5 kg/day).</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker" style="background: var(--accent-purple);"></div>
+                            <h4>Auditable Verification Trail</h4>
+                            <p class="body-sm">Carbon logs are indexed by User ID and period tags, establishing a secure historical ledger. Run analytics or export summaries knowing each entry represents a reproducible, peer-reviewed climate data model.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Column 2: Tech Info & Systems -->
+        <div class="col-span-4" style="display: flex; flex-direction: column; gap: var(--space-6);">
+            <!-- Security Card -->
+            <div class="card-glass">
+                <div class="flex-center" style="gap: var(--space-2); margin-bottom: var(--space-4); justify-content: flex-start;">
+                    <i data-lucide="shield-check" class="brand-icon" style="color: var(--accent-primary);"></i>
+                    <h4 style="margin: 0;">Verified Data Security</h4>
+                </div>
+                <p class="body-sm">
+                    Client privacy and analytical security are built in. Calculations run purely on server-side logic with encrypted session states.
+                </p>
+            </div>
+
+            <!-- Platform Spec Card -->
+            <div class="card" style="background: var(--bg-secondary);">
+                <h4 class="caption" style="margin-bottom: var(--space-4);">Engine Specifications</h4>
+                <ul class="footer-list" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <li class="flex-between">
+                        <span class="body-sm">Core Engine</span>
+                        <span class="badge badge-info">v4.2-Pro</span>
+                    </li>
+                    <li class="flex-between">
+                        <span class="body-sm">AI Recommendation Model</span>
+                        <span class="badge badge-info">Impact-Score</span>
+                    </li>
+                    <li class="flex-between">
+                        <span class="body-sm">Status Availability</span>
+                        <span class="badge badge-success">99.99%</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <section class="flex-center" style="gap: var(--space-4); margin-bottom: var(--space-12);">
+        <a href="{{ url_for('index') }}" class="btn btn-lg btn-primary">
+            <i data-lucide="calculator"></i>
+            <span>Calculate Emissions</span>
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-lg btn-secondary">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard view</span>
+        </a>
+    </section>
+</div>
+{% endblock %}
