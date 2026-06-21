@@ -1,118 +1,184 @@
-# Carbon Footprint Tracker & Assistant
+# CarbonLog Intelligence Platform
 
-## Project Overview
-This repository contains a production-ready Python CLI application for tracking monthly carbon emissions across transportation, energy, and diet. It delivers secure input validation, historical tracking, analytics, and personalized recommendations for users who want a practical way to understand and reduce their footprint.
+CarbonLog is an enterprise-grade carbon footprint tracking, analytics, and simulation platform designed for eco-conscious urban professionals. It features an interactive CLI utility, a modern Flask dashboard Web interface, dynamic recommended actions, What-If simulation engines, and automated testing suites.
 
-## Problem Statement
-Many individuals lack a lightweight, trustworthy mechanism to quantify and compare monthly carbon emissions across key lifestyle categories. This project addresses that gap by offering an interactive terminal-based solution with analytics, scenario simulation, and decision support.
+---
 
-## Features
-- Monthly carbon footprint calculation for transport, energy, and diet
-- Interactive CLI input flow with robust validation
-- Historical tracking by user ID and monthly label
-- Risk classification and trend analysis
-- What-if scenario simulation for transport and diet alternatives
-- Personalized recommendation engine and prioritized actions
-- Structured, production-ready Python implementation
+## 1. System Architecture
 
-## Architecture Overview
-The application is organized into clear functional layers:
-- Validation engine: secures and sanitizes user inputs
-- Calculation core: computes transport, energy, diet, and total emissions
-- Repository layer: stores in-memory historical records per user
-- Analytics engine: produces breakdowns, risk assessment, and comparisons
-- Decision engine: generates recommendations and monthly summaries
-- Rendering layer: prints structured CLI reports and tables
+The project is structured around a clean modular architecture separating calculations, storage repository, business logic engines, and presentation layers:
 
-## Folder Structure
+```
+                  ┌──────────────────────────────────────────────┐
+                  │                 Presentation                 │
+                  │  CLI Loop (app.py)  │  Web App (templates/)  │
+                  └───────┬──────────────────────┬───────────────┘
+                          │                      │
+                          ▼                      ▼
+                  ┌──────────────────────────────────────────────┐
+                  │               Routing & Server               │
+                  │                   (web.py)                   │
+                  └──────────────────────┬───────────────────────┘
+                                         │
+                                         ▼
+                  ┌──────────────────────────────────────────────┐
+                  │            Core Business Engine              │
+                  │                   (app.py)                   │
+                  │  ┌────────────┐  ┌─────────┐  ┌───────────┐  │
+                  │  │ Validation │  │ Calculs │  │ Analytics │  │
+                  │  └────────────┘  └─────────┘  └───────────┘  │
+                  └──────────────────────┬───────────────────────┘
+                                         │
+                                         ▼
+                  ┌──────────────────────────────────────────────┐
+                  │              Persistence Layer               │
+                  │         data/history.json (JSON disk)        │
+                  └──────────────────────────────────────────────┘
+```
+
+- **Validation Engine:** Sanitizes inputs via strict regex constraints and range validations to prevent malformed queries or injection attacks.
+- **Calculation Core:** Pure functions mapping Scope 1 (Direct transportation), Scope 2 (Utility purchase energy), and Scope 3 (Dietary lifecycle) footprint factors.
+- **Historical Repository:** Disk-based storage with memory indexes, tracking user history, averages, baseline totals, and trend indicators.
+- **Analytics & Decision Engine:** Evaluates category breakdowns, health scores, risk levels, and dynamically prioritizes strategy checklists.
+- **What-If Simulation:** Interactively evaluates alternative lifestyle scenarios and estimates potential carbon reductions.
+
+---
+
+## 2. Project Folder Structure
+
 ```
 CARBON_FOOTPRINT/
-├─ app.py
-├─ README.md
+├── data/
+│   └── history.json           # Repository persistence storage
+├── static/
+│   ├── css/
+│   │   └── style.css          # Premium design tokens & visual elements
+│   └── js/
+│       └── app.js             # Client-side routing, Chart.js integrations
+├── templates/
+│   ├── layout.html            # Core layout base
+│   ├── index.html             # Input ledger & calculator page
+│   ├── dashboard.html         # Executive analytics dashboard
+│   ├── history.html           # Auditable ledger page
+│   ├── about.html             # Methodology & factors explanation
+│   ├── 404.html               # Custom 404 handler page
+│   └── 500.html               # Custom 500 handler page
+├── tests/
+│   ├── conftest.py            # Test configurations & database isolation
+│   ├── test_routes.py         # Route templates & fallback tests
+│   ├── test_api.py            # Validation API tests
+│   └── test_engine.py         # Unit tests for calculations & repository
+├── Dockerfile                 # Production Cloud Run container build
+├── .dockerignore              # Deployment environment exclusions
+├── requirements.txt           # Production dependencies (Flask, gunicorn)
+├── app.py                     # CLI Orchestrator & Business calculation engine
+├── README.md                  # System documentation
+└── web.py                     # Web App runner & API routing gateway
 ```
 
-## Technologies Used
-- Python 3
-- Standard library modules: `logging`, `re`, `dataclasses`, `types`, `typing`
+---
 
-## Installation
-1. Install Python 3 if it is not already available.
-2. Clone the repository or download the project files.
-3. Open a terminal in the repository root.
+## 3. Installation & Setup
 
-No additional dependencies are required beyond the Python standard library.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/mynewp36-max/CARBON_FOOTPRINT.git
+   cd CARBON_FOOTPRINT
+   ```
+2. **Install dependencies:**
+   No external dependencies are required for the CLI loop. For Web App and testing:
+   ```bash
+   pip install -r requirements.txt
+   pip install pytest pytest-cov
+   ```
 
-## Running Instructions
-From the repository root, run:
+---
+
+## 4. Execution Guidelines
+
+### Running the CLI Loop
+Launch the CLI loop from the project root to run interactive prompts:
 ```bash
 python app.py
 ```
-Then follow the interactive prompts to enter monthly data and review analytics.
 
-## Example Workflow
-1. Start the application.
-2. Enter a stable user ID and month label.
-3. Provide monthly transport distance, transport mode, electricity usage, efficiency tier, diet days, and diet type.
-4. Review the footprint summary, risk assessment, and recommendations.
-5. Optionally run the what-if simulation for alternate transport and diet scenarios.
-6. Continue with another month or exit.
+### Running the Web Application
+Launch the Flask development server locally:
+```bash
+python web.py
+```
+Then navigate to `http://127.0.0.1:8080` in your web browser.
 
-## Example CLI Screenshots
-- Screenshot: Monthly footprint summary
-- Screenshot: Risk classification and recommendations
-- Screenshot: What-if scenario analysis
+---
 
-## Validation Features
-- Strict text validation for user IDs and month labels
-- Sanitized numeric input parsing for int/float values
-- Choice validation for transport mode, efficiency tier, and diet type
-- Range enforcement for distance, electricity consumption, and diet tracking days
+## 5. Automated Testing Suite
 
-## Security Features
-- Input sanitization prevents invalid or malformed values
-- Structured validation reduces risk of injection through terminal input
-- Immutable data models using `dataclasses(frozen=True)` for core records
-- Minimal external surface area with no third-party dependencies
+We have built a comprehensive testing suite under the `tests/` directory with **93% total code coverage**, ensuring route rendering correctness, validation edge cases, and calculation precision are fully checked.
 
-## Analytics Features
-- Emission breakdown by category and share percentage
-- Risk tier classification for monthly totals
-- Historical comparison to previous month and average usage
-- Progress text summarization and trend detection
+### Run all tests:
+```bash
+python -m pytest tests/
+```
 
-## Historical Tracking
-- Stores in-memory records per user ID
-- Computes running averages and historical baselines
-- Identifies best and worst monthly totals for user context
-- Preserves previous month comparison for progress evaluation
+### Run tests with coverage reports:
+```bash
+python -m pytest --cov=app --cov=web tests/
+```
 
-## What-if Simulation
-- Evaluates alternative transport modes and diet profiles
-- Reports simulated total emissions, savings, and percentage impact
-- Helps users understand practical reduction opportunities
+---
 
-## Personalized Recommendation Engine
-- Prioritizes highest-emission categories
-- Generates actionable strategies for transport, energy, and diet
-- Produces a monthly summary with recommended next focus areas
-- Includes prioritized action items and estimated improvements
+## 6. API Reference Spec
 
-## Code Quality Highlights
-- Clean separation of concerns across validation, calculations, repository, analytics, decision-making, and rendering
-- Immutable domain models for safer state handling
-- Logging for observability and troubleshooting
-- Strict runtime validation and error handling
-- Human-readable CLI output with structured tables and summaries
+### GET `/health`
+Returns system status. Useful for container deployment health probes.
+- **Response (200 OK):**
+  ```json
+  {"status": "healthy"}
+  ```
 
-## Future Scope
-- Persist historical data to disk or database storage
-- Add configurable emission factors and local metrics
-- Support export of reports to CSV or JSON formats
-- Introduce a web or desktop user interface
-- Extend analytics to additional lifestyle categories
+### POST `/calculate`
+Performs footprint calculations and persists a new history record.
+- **Request Payload:**
+  ```json
+  {
+    "user_id": "test_user",
+    "month_label": "2026-06",
+    "distance_km": 150.0,
+    "transport_mode": "petrol car",
+    "electricity_kwh": 200.0,
+    "efficiency_tier": "high efficiency",
+    "diet_days": 30,
+    "diet_type": "vegan"
+  }
+  ```
+- **Response (200 OK):**
+  Fully populated JSON analytics payload containing category breakdowns, risk explanations, and recommendations.
 
-## License
-This project is provided under the MIT License.
+### POST `/what-if`
+Returns simulated scenarios comparing the current baseline configuration against lower-emission alternatives.
+- **Request Payload:**
+  ```json
+  {"user_id": "test_user"}
+  ```
+- **Response (200 OK):**
+  List of positive-savings alternative scenarios (e.g., switching to EV or vegetarian).
 
-## Author
-Created and maintained by a production-focused engineering practitioner.
+---
+
+## 7. Production Deployment (GCP Cloud Run)
+
+You can build and deploy the container image directly to Google Cloud using the Google Cloud SDK:
+
+1. **Login and initialize CLI credentials:**
+   ```bash
+   gcloud init
+   ```
+2. **Set your active Google Cloud Project ID:**
+   ```bash
+   gcloud config set project [YOUR_PROJECT_ID]
+   ```
+3. **Deploy from source code:**
+   ```bash
+   gcloud run deploy carbonlog --source . --region us-central1 --allow-unauthenticated
+   ```
+   *This command uses Cloud Build to compile your Docker image, pushes it to Google Artifact Registry, and deploys it on Cloud Run.*

@@ -17,7 +17,7 @@ from app import (
 )
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
-app.secret_key = "carbonlog_intelligence_vault_secure_key_2026"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "carbonlog_intelligence_vault_secure_key_2026")
 app.config["JSON_SORT_KEYS"] = False
 last_context_by_user: Dict[str, UserContext] = {}
 
@@ -27,13 +27,19 @@ def inject_current_year() -> Dict[str, int]:
     return {"current_year": datetime.now().year}
 
 
-def _serialize_breakdown(breakdown) -> List[Dict[str, Any]]:
+@app.route("/health", methods=["GET"])
+def health() -> Any:
+    """Lightweight health probe endpoint for Google Cloud Run."""
+    return jsonify({"status": "healthy"}), 200
+
+
+def _serialize_breakdown(breakdown: Any) -> List[Dict[str, Any]]:
     return [
         {"category": item.category, "kg": item.kg, "pct": item.pct} for item in breakdown
     ]
 
 
-def _serialize_improvements(improvements) -> List[Dict[str, Any]]:
+def _serialize_improvements(improvements: Any) -> List[Dict[str, Any]]:
     return [
         {
             "category": i.category,
@@ -46,7 +52,7 @@ def _serialize_improvements(improvements) -> List[Dict[str, Any]]:
     ]
 
 
-def _serialize_priority_actions(actions) -> List[Dict[str, Any]]:
+def _serialize_priority_actions(actions: Any) -> List[Dict[str, Any]]:
     return [
         {
             "category": a.category,
@@ -60,7 +66,7 @@ def _serialize_priority_actions(actions) -> List[Dict[str, Any]]:
     ]
 
 
-def _serialize_what_if(scenarios) -> List[Dict[str, Any]]:
+def _serialize_what_if(scenarios: Any) -> List[Dict[str, Any]]:
     return [
         {
             "category": s.category,
@@ -97,7 +103,7 @@ def _analytics_to_dict(analytics: Analytics) -> Dict[str, Any]:
 
 
 @app.route("/", methods=["GET"])
-def index():
+def index() -> Any:
     from app import VALID_TRANSPORT_CHOICES, VALID_DIET_CHOICES, VALID_ENERGY_CHOICES
 
     return render_template(
@@ -109,7 +115,7 @@ def index():
 
 
 @app.route("/dashboard", methods=["GET"])
-def dashboard():
+def dashboard() -> Any:
     user_id = (
         request.args.get("user_id")
         or session.get("current_user")
@@ -317,7 +323,7 @@ def dashboard():
 
 
 @app.route("/calculate", methods=["POST"])
-def calculate():
+def calculate() -> Any:
     payload = request.get_json(silent=True)
     if payload is None:
         abort(400, description="Invalid JSON payload")
@@ -405,7 +411,7 @@ def calculate():
 
 
 @app.route("/history", methods=["GET"])
-def history():
+def history() -> Any:
     user_id = (
         request.args.get("user_id")
         or session.get("current_user")
@@ -430,7 +436,7 @@ def history():
 
 
 @app.route("/what-if", methods=["POST"])
-def what_if():
+def what_if() -> Any:
     payload = request.get_json(silent=True)
     if payload is None:
         abort(400, description="Invalid JSON payload")
@@ -482,17 +488,17 @@ def what_if():
 
 
 @app.route("/about", methods=["GET"])
-def about():
+def about() -> Any:
     return render_template("about.html")
 
 
 @app.errorhandler(404)
-def not_found(error):
+def not_found(error: Any) -> Any:
     return render_template("404.html"), 404
 
 
 @app.errorhandler(500)
-def server_error(error):
+def server_error(error: Any) -> Any:
     return render_template("500.html", error=str(error)), 500
 
 

@@ -1,4 +1,4 @@
-﻿"""Advanced Carbon Footprint Tracker & Assistant for eco-conscious urban professionals.
+"""Advanced Carbon Footprint Tracker & Assistant for eco-conscious urban professionals.
 
 This module provides a production-ready CLI application that is modular,
 secure, efficient, and easy to test. It preserves pure calculation functions,
@@ -6,6 +6,7 @@ isolates validation, repository, analytics, reporting, rendering, and CLI orches
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import json
 import logging
 import os
@@ -345,10 +346,12 @@ repository = HistoricalRepository()
 # ---------------------------------------------------------------------------
 
 
+@lru_cache(maxsize=128)
 def normalize_choice(value: str) -> str:
     return value.strip().lower()
 
 
+@lru_cache(maxsize=128)
 def sanitize_numeric_string(raw_value: str) -> str:
     normalized = "".join(ch for ch in raw_value if not ch.isspace())
     if not normalized or not normalized.isascii() or len(normalized) > 24 or any(ord(ch) < 32 for ch in normalized):
@@ -356,6 +359,7 @@ def sanitize_numeric_string(raw_value: str) -> str:
     return normalized
 
 
+@lru_cache(maxsize=128)
 def validate_text_input(raw_value: str, pattern: re.Pattern[str], max_length: int) -> str:
     if not raw_value or len(raw_value) > max_length or not raw_value.isascii() or any(ord(ch) < 32 for ch in raw_value):
         raise ValueError("Invalid text input format.")
@@ -436,16 +440,19 @@ def prompt_choice(prompt_message: str, options: Tuple[str, ...]) -> str:
 # ---------------------------------------------------------------------------
 
 
+@lru_cache(maxsize=128)
 def calculate_transport_footprint(distance: float, mode: str) -> float:
     factor = TRANSPORT_EMISSION_FACTORS[normalize_choice(mode)]
     return round(distance * factor, 2)
 
 
+@lru_cache(maxsize=128)
 def calculate_energy_footprint(kwh: float, efficiency_tier: str) -> float:
     coefficient = ENERGY_COEFFICIENTS[normalize_choice(efficiency_tier)]
     return round(kwh * coefficient, 2)
 
 
+@lru_cache(maxsize=128)
 def calculate_diet_footprint(days: int, diet_type: str) -> float:
     factor = DIET_EMISSION_FACTORS[normalize_choice(diet_type)]
     return round(days * factor, 2)
